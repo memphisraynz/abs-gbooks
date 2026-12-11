@@ -1,7 +1,8 @@
 services:
   abs-gbooks:
     build: .
-    image: abs-gbooks:latest
+    # Always build from source; there is no published image to pull.
+    pull_policy: build
     container_name: abs-gbooks
     ports:
       - "${HOST_PORT:-5556}:5556"

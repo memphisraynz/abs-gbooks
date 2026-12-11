@@ -55,7 +55,7 @@ docker run -d --name abs-gbooks -p 5556:5556 --restart unless-stopped abs-gbooks
 1. Go to **Stacks → New Stack**, pick your server, and choose **Git Repo** as the source.
 2. Set the repo to `memphisraynz/abs-gbooks`, the branch to `main`, and the compose file to `compose.yaml`.
 3. Optionally, add variables such as `AUTH_TOKEN=...` under **Environment**. Komodo writes them to the `.env` file the compose file reads.
-4. Add `--build` to the deploy's extra arguments so the image is rebuilt after a pull, then click **Deploy**.
+4. Click **Deploy**. The compose file sets `pull_policy: build`, so the image is built from the repo on every deploy and nothing is pulled from a registry.
 
 ### Node (20+)
 

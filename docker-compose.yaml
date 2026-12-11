@@ -1,14 +1,16 @@
 services:
   abs-gbooks:
     build: .
+    image: abs-gbooks:latest
     container_name: abs-gbooks
     ports:
-      - "5556:5556"
+      - "${HOST_PORT:-5556}:5556"
+    # All optional. Set them in a .env file next to this compose file
+    # (or in Komodo's stack "Environment" section).
     environment:
-      # All optional:
-      # AUTH_TOKEN: change-me          # require this value in the Authorization header
-      # GOOGLE_BOOKS_API_KEY: ...      # use the official API instead of the keyless feed
-      # LANGUAGE: en                   # restrict results to a language
-      # MAX_RESULTS: "10"
-      # COVER_WIDTH: "1200"
+      AUTH_TOKEN: ${AUTH_TOKEN:-}                     # require this value in the Authorization header
+      GOOGLE_BOOKS_API_KEY: ${GOOGLE_BOOKS_API_KEY:-} # use the official API instead of the keyless feed
+      LANGUAGE: ${LANGUAGE:-}                         # e.g. en
+      MAX_RESULTS: ${MAX_RESULTS:-10}
+      COVER_WIDTH: ${COVER_WIDTH:-1200}
     restart: unless-stopped

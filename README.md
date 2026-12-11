@@ -53,7 +53,7 @@ docker run -d --name abs-gbooks -p 5556:5556 --restart unless-stopped abs-gbooks
 ### Komodo
 
 1. Go to **Stacks → New Stack**, pick your server, and choose **Git Repo** as the source.
-2. Set the repo to `memphisraynz/abs-gbooks`, the branch to `main`, and the compose file to `docker-compose.yaml`.
+2. Set the repo to `memphisraynz/abs-gbooks`, the branch to `main`, and the compose file to `compose.yaml`.
 3. Optionally, add variables such as `AUTH_TOKEN=...` under **Environment**. Komodo writes them to the `.env` file the compose file reads.
 4. Add `--build` to the deploy's extra arguments so the image is rebuilt after a pull, then click **Deploy**.
 
@@ -71,7 +71,7 @@ Set these as environment variables. All are optional.
 
 | Variable | Default | |
 |---|---|---|
-| `HOST_PORT` | `5556` | Host port published by `docker-compose.yaml` |
+| `HOST_PORT` | `5556` | Host port published by `compose.yaml` |
 | `PORT` | `5556` | Port inside the container. Only change this when running with plain Node |
 | `AUTH_TOKEN` | – | If set, requests must send this exact value in the `Authorization` header |
 | `GOOGLE_BOOKS_API_KEY` | – | Use the official v1 API with your key instead of the keyless feed |

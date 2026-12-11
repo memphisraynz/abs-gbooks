@@ -1,0 +1,14 @@
+services:
+  abs-gbooks:
+    build: .
+    container_name: abs-gbooks
+    ports:
+      - "5556:5556"
+    environment:
+      # All optional:
+      # AUTH_TOKEN: change-me          # require this value in the Authorization header
+      # GOOGLE_BOOKS_API_KEY: ...      # use the official API instead of the keyless feed
+      # LANGUAGE: en                   # restrict results to a language
+      # MAX_RESULTS: "10"
+      # COVER_WIDTH: "1200"
+    restart: unless-stopped
